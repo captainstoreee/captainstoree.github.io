@@ -88,6 +88,22 @@ if (!isPS4) {
     <p id="msgs" class="goldhen-status">Loading GoldHEN v2.4b18.14... Please Wait</p>
     <p>Firmware is detected automatically. GoldHEN launches only on firmware versions with an integrated payload.</p>
   </section>
+  <script>
+  (() => {
+    const status = document.getElementById("msgs");
+    if (!status) return;
+    const refreshStatus = () => {
+      const message = status.textContent.toLowerCase();
+      let state = "loading";
+      if (message.includes("loaded") || message.includes("already loaded")) state = "success";
+      else if (message.includes("failed") || message.includes("not found") || message.includes("unsupported")) state = "error";
+      else if (message.includes("pending") || message.includes("not launched")) state = "warning";
+      status.dataset.state = state;
+    };
+    refreshStatus();
+    new MutationObserver(refreshStatus).observe(status, { childList: true, subtree: true, characterData: true });
+  })();
+  </script>
   <footer class="host-footer">
     <p class="footer-note">Captain Store • Mall El Serag • Diamond Mall El Shorouk • 01000668128</p>
     <div class="ps4-bar"><span>PS4 GOLDHEN HOST</span><span>Automatic firmware detection</span></div>
