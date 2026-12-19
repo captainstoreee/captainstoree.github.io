@@ -23,7 +23,7 @@ if (isPS4 && fwNum === 14.04) {
     window.location.replace("1404hen/index.html");
 } else if (!isPS4) {
     document.addEventListener("DOMContentLoaded", () => {
-        msgs.innerHTML = "Captain Store Host: detected firmware support currently covers 5.05, 5.07 and 7.00–14.02. Firmware 14.04 is detected but not integrated yet.";
+        msgs.innerHTML = "Captain Store Host: firmware support includes 5.05, 5.07, 7.00–14.02 and 14.04.";
     });
 } else {
     if (window.applicationCache.status == '0') {
