@@ -13,7 +13,7 @@
  */
 "use strict";
 
-var VERSION = "fw1404-captain-20261219b"; // @bump-version
+var VERSION = "fw1404-captain-auto-20261219c"; // @bump-version
 var CACHE = VERSION;
 
 var ASSETS = [
