@@ -72,3 +72,14 @@ body.ps4-host-body{background:#000!important;min-height:100vh}
   .firmware-panel #msgs{min-height:50px;padding:11px 12px;gap:8px}
   .firmware-panel #msgs::before{flex-basis:7px;width:7px;height:7px}
 }
+
+/* Live GoldHEN state colors */
+.firmware-panel #msgs[data-state="loading"]{color:#62bdff!important;border-color:#168fff}
+.firmware-panel #msgs[data-state="loading"]::before{background:#62bdff;box-shadow:0 0 12px #168fff;animation:captain-pulse 1s ease-in-out infinite}
+.firmware-panel #msgs[data-state="success"]{color:#45f28a!important;border-color:#20d66b;background:linear-gradient(135deg,rgba(4,45,25,.96),rgba(0,0,0,.98));text-shadow:0 0 14px rgba(32,214,107,.5);box-shadow:0 0 20px rgba(32,214,107,.18),inset 0 0 18px rgba(32,214,107,.06)}
+.firmware-panel #msgs[data-state="success"]::before{background:#45f28a;box-shadow:0 0 12px #20d66b}
+.firmware-panel #msgs[data-state="error"]{color:#ff6666!important;border-color:#e34242}
+.firmware-panel #msgs[data-state="error"]::before{background:#ff6666;box-shadow:0 0 12px #e34242}
+.firmware-panel #msgs[data-state="warning"]{color:#ffd166!important;border-color:#d69c27}
+.firmware-panel #msgs[data-state="warning"]::before{background:#ffd166;box-shadow:0 0 12px #d69c27}
+@keyframes captain-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.72)}}
