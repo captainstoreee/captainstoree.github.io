@@ -1,23 +1,48 @@
 <!DOCTYPE html>
-<html manifest="wobkot.manifest">
+<html lang="en" manifest="wobkot.manifest">
 <head>
-<title>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by GamerHack</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050914">
+<title>Captain Store | PS4 GoldHEN Offline Cache</title>
 <link rel="stylesheet" href="../style.css">
 </head>
-<body>
+<body class="ps4-host-body">
 <script>
-history.replaceState(null,null,'index.html');var histlength=history.length;history.go(-histlength);
-function DLProgress(e){Percent=(Math.round(e.loaded / e.total * 100));window.msgs.innerHTML="Installing Offline Cache: " + Percent + "%";}
-function DisplayCacheProgress(){window.msgs.innerHTML="Cache Installed Successfully ✔";setTimeout(function(){window.msgs.innerHTML="Now Close And Re-Open Your Browser ...";},1500);}
+history.replaceState(null,null,'index.html');
+var histlength=history.length;
+history.go(-histlength);
+function DLProgress(e){
+  var percent = e.total ? Math.round(e.loaded / e.total * 100) : 0;
+  document.getElementById("msgs").textContent = "Installing Offline Cache: " + percent + "%";
+}
+function DisplayCacheProgress(){
+  document.getElementById("msgs").textContent = "Cache Installed Successfully";
+  setTimeout(function(){
+    document.getElementById("msgs").textContent = "Close and re-open the PS4 browser.";
+  },1500);
+}
 window.applicationCache.addEventListener("progress",DLProgress,false);
-window.applicationCache.oncached=function(e){DisplayCacheProgress();};
-window.applicationCache.onupdateready=function(e){DisplayCacheProgress();};
-window.applicationCache.onerror=function(e){window.msgs.innerHTML="Error Installing Cache! - Clear and Re-Open Your Browser ...";};
+window.applicationCache.oncached=DisplayCacheProgress;
+window.applicationCache.onupdateready=DisplayCacheProgress;
+window.applicationCache.onerror=function(){
+  document.getElementById("msgs").textContent = "Cache installation error. Clear browser data and try again.";
+};
 </script>
-<h1>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by GamerHack</h1>
-<hr>
-<br>
-<h1 id=msgs style="font-size: 30px;margin-top: 77px;margin-bottom: 455px;">Starting Cache Installation...</h1>
-<h1 style="margin-top: 43px;">Special Thanks to:<a href="https://twitter.com/_AlAzif" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@_AlAzif</a>ChendoChap<a href="https://x.com/Kameleonre_" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@Kameleonre_</a>SiSTR0 Abc ...</h1>
+<main class="host-shell">
+  <header class="host-header">
+    <div class="brand-mark">CAPTAIN <span>STORE</span></div>
+    <h1 class="host-title">PLAYSTATION EXPLOIT HOST</h1>
+    <p class="goldhen-status">OFFLINE CACHE INSTALLATION</p>
+  </header>
+  <section class="firmware-panel">
+    <p id="msgs" class="goldhen-status">Starting Cache Installation...</p>
+    <p>Current host payload range: PS4 firmware 9.00 to 14.02.</p>
+  </section>
+  <footer class="host-footer">
+    <p class="footer-note">Captain Store • Mall El Serag • Diamond Mall El Shorouk</p>
+    <div class="ps4-bar"><span>CAPTAIN STORE</span><span>GoldHEN Offline Cache</span></div>
+  </footer>
+</main>
 </body>
 </html>
