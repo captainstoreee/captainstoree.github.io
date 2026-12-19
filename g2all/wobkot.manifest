@@ -1,7 +1,9 @@
 CACHE MANIFEST
+# Captain Store banner cache refresh 2026-12-19
 # Captain Store design refresh 2026-12-19
 CACHE:
 ../style.css
+../captain-banner.jpg
 ../waves.svg
 goldhen_2.4b18.14.bin
 index.html
