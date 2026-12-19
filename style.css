@@ -28,3 +28,47 @@ body.ps4-host-body{background:#000!important;min-height:100vh}
 .host-shell p,.host-shell h1,.host-shell h2,.host-shell span,.host-shell div{scrollbar-color:#168fff #000}
 @media(max-width:700px){.host-shell{gap:10px;padding:12px 10px 8px}.captain-banner-img{max-height:32vh;min-height:110px}.store-info-grid{grid-template-columns:1fr;gap:6px}.info-box{padding:7px}.firmware-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.btn{min-height:42px}.firmware-panel{padding:11px 9px}}
 @media(max-height:650px) and (min-width:701px){.host-shell{gap:8px;padding-top:8px}.captain-banner-img{max-height:34vh}.firmware-panel{padding:8px}.btn{min-height:36px}}
+
+
+/* Captain Store unified status presentation */
+.firmware-panel #msgs{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  width:min(100%,900px);
+  min-height:54px;
+  margin:0 auto 12px;
+  padding:13px 18px;
+  border:1px solid #168fff;
+  border-radius:12px;
+  background:linear-gradient(135deg,rgba(5,25,48,.96),rgba(0,0,0,.98));
+  color:#62bdff!important;
+  font-size:clamp(15px,2vw,21px);
+  font-weight:900;
+  letter-spacing:.25px;
+  line-height:1.45;
+  text-align:center;
+  text-shadow:0 0 14px rgba(22,143,255,.45);
+  box-shadow:0 0 20px rgba(22,143,255,.16),inset 0 0 18px rgba(22,143,255,.06);
+}
+.firmware-panel #msgs::before{
+  content:"";
+  display:inline-block;
+  flex:0 0 9px;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:#62bdff;
+  box-shadow:0 0 12px #168fff;
+}
+.firmware-panel>p:not(#msgs){
+  color:#fff;
+  font-size:clamp(12px,1.4vw,15px);
+  line-height:1.6;
+  opacity:.9;
+}
+@media(max-width:700px){
+  .firmware-panel #msgs{min-height:50px;padding:11px 12px;gap:8px}
+  .firmware-panel #msgs::before{flex-basis:7px;width:7px;height:7px}
+}
