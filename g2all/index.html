@@ -21,7 +21,7 @@ function onScriptError() {
 
 if (!isPS4) {
     document.addEventListener("DOMContentLoaded", () => {
-        msgs.innerHTML = "Only for PS4 with Firmware 5.05 and 7.00 to 14.02";
+        msgs.innerHTML = "Captain Store Host: detected firmware support currently covers 5.05, 5.07 and 7.00–14.02. Firmware 14.04 is detected but not integrated yet.";
     });
 } else {
     if (window.applicationCache.status == '0') {
@@ -31,9 +31,13 @@ if (!isPS4) {
             window.location.replace("cache700.html");
         } else if (fwNum >= 9.00 && fwNum <= 14.02) {
             window.location.replace("cachewobkot.html");
+        } else if (fwNum == 14.04) {
+            document.addEventListener("DOMContentLoaded", () => {
+                msgs.textContent = "Firmware 14.04 detected — AFUnix integration is pending. GoldHEN is not launched on 14.04 by this host yet.";
+            });
         } else {
             document.addEventListener("DOMContentLoaded", () => {
-                msgs.innerHTML = 'Unsupported Firmware: <span style="color: red;">' + fwVersion + '</span>';
+                msgs.innerHTML = 'Unsupported Firmware: <span style="color: #62bdff;">' + fwVersion + '</span>';
             });
         }
     } else {
@@ -56,6 +60,11 @@ if (!isPS4) {
             script.onerror = onScriptError;
             document.head.appendChild(script);
         }
+        else if (fwNum == 14.04) {
+            document.addEventListener("DOMContentLoaded", () => {
+                msgs.textContent = "Firmware 14.04 detected — AFUnix integration is pending. GoldHEN is not launched on 14.04 by this host yet.";
+            });
+        }
     }
 }
 </script>
@@ -63,7 +72,7 @@ if (!isPS4) {
   <header class="host-header">
     <div class="brand-mark">CAPTAIN <span>STORE</span></div>
     <h1 class="host-title">PLAYSTATION EXPLOIT HOST</h1>
-    <p class="goldhen-status">GOLDHEN AUTO HOST</p>
+    <p class="goldhen-status">GOLDHEN HOST • AUTO FIRMWARE DETECTION</p>
   </header>
   <section class="banner-stage">
     <div class="banner-card">
@@ -77,7 +86,7 @@ if (!isPS4) {
   </section>
   <section class="firmware-panel">
     <p id="msgs" class="goldhen-status">Loading GoldHEN v2.4b18.14... Please Wait</p>
-    <p>PS4 firmware is detected automatically. GoldHEN starts without selecting a firmware.</p>
+    <p>Firmware is detected automatically. GoldHEN launches only on firmware versions with an integrated payload.</p>
   </section>
   <footer class="host-footer">
     <p class="footer-note">Captain Store • Mall El Serag • Diamond Mall El Shorouk • 01000668128</p>
