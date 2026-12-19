@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<title>Captain Store | Offline</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#123c70 0,#071426 48%,#03070d 100%);color:#f4f8ff;font-family:Arial,Tahoma,sans-serif;display:grid;place-items:center;padding:22px}.wrap{width:min(760px,100%);text-align:center}.logo{font-weight:900;letter-spacing:3px;font-size:clamp(30px,7vw,54px);direction:ltr}.logo span{color:#48b7ff}.line{height:3px;width:90px;background:#48b7ff;margin:18px auto 26px;border-radius:9px;box-shadow:0 0 18px #168eff}.panel{background:#0b1a2cdd;border:1px solid #1d5b8b;border-radius:22px;padding:clamp(22px,5vw,42px);box-shadow:0 18px 70px #0009}.tag{color:#69c7ff;font-size:13px;letter-spacing:2px;font-weight:bold}.title{font-size:clamp(23px,5vw,34px);margin:14px 0}.desc{color:#b9cbe0;line-height:1.9;font-size:16px}.state{display:inline-flex;align-items:center;gap:9px;margin:18px 0 6px;padding:10px 16px;border:1px solid #2675a8;border-radius:99px;color:#8bd3ff;background:#09243a}.dot{width:9px;height:9px;border-radius:50%;background:#38bdf8;box-shadow:0 0 12px #38bdf8}.details{margin-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.item{padding:15px;background:#071321;border:1px solid #183a58;border-radius:13px}.label{display:block;color:#6caedb;font-size:11px;letter-spacing:1px;margin-bottom:8px}.value{font-weight:bold;line-height:1.6}.foot{color:#7892aa;font-size:12px;margin-top:22px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="logo">CAPTAIN <span>STORE</span></div><div class="line"></div>
+  <section class="panel">
+    <div class="tag">PLAYSTATION • GAMING</div>
+    <h1 class="title">واجهة كابتن ستور تعمل بدون إنترنت</h1>
+    <div class="state"><i class="dot"></i> الصفحة محفوظة على الجهاز</div>
+    <p class="desc">دي صفحة تعريفية أوفلاين بتصميم كابتن ستور. افتحها مرة واحدة وأنت متصل بالإنترنت، وبعدها يقدر المتصفح يعرض الواجهة دي بدون اتصال.</p>
+    <div class="details">
+      <div class="item"><span class="label">STORE</span><div class="value">CAPTAIN STORE</div></div>
+      <div class="item"><span class="label">LOCATION</span><div class="value">Mall El Serag, Cairo<br>Diamond Mall, El Shorouk</div></div>
+      <div class="item"><span class="label">CONTACT</span><div class="value" dir="ltr">01000668128</div></div>
+    </div>
+  </section>
+  <p class="foot">Captain Store • Offline information page</p>
+</main>
+<script>
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+}
+</script>
+</body>
+</html>
