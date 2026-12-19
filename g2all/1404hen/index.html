@@ -43,11 +43,11 @@
 </style>
 </head>
 <body>
-<script src="./host.js?v=fw1404-captain-20261219b"></script>
+<script src="./host.js?v=fw1404-captain-auto-20261219c"></script>
 <div id="state"></div><div id="out"></div>
 <main>
   <h1>CAPTAIN <span style="color:#58a6ff">STORE</span></h1>
-  <div id="cs-sub">PLAYSTATION GOLDHEN HOST • FIRMWARE 14.04</div>
+  <div id="cs-sub">AUTOMATIC GOLDHEN HOST • FIRMWARE 14.04</div>
   <button id="gobtn" disabled>WAIT</button>
   <div id="rail"><div id="fill"></div></div>
   <div id="gostat"></div>
@@ -114,8 +114,10 @@
       if(j&&j.page_alive&&!armed&&!pressed){
         armed=true;clearInterval(arm);
         if(window.__cleanBar)window.__cleanBar();   /* settings are read; tidy up */
-        b.disabled=false;b.textContent="JB";s.textContent="";
+        b.disabled=false;b.textContent="RUN";s.textContent="Starting GoldHEN automatically...";
         try{b.focus();}catch(e){}
+        /* Auto-run the local 14.04 stage sequence once the AFUnix REPL is ready. */
+        setTimeout(function(){ if(!pressed && armed && b.onclick) b.onclick(); },250);
       }
     });
     if(waited>240000&&!armed){
@@ -180,7 +182,7 @@
    URL AppCache has no entry for, so the browser fetches a new page straight
    from the network. */
 (function(){
-  var BUILD = "fw1404-captain-20261219b"; // @bump-build
+  var BUILD = "fw1404-captain-auto-20261219c"; // @bump-build
   var el=document.getElementById("buildmsg");
   var ub=document.getElementById("updbtn");
   var base="build "+BUILD;
@@ -275,7 +277,7 @@
 <script>
 (function(){
   var m=document.createElement("script");m.type="module";
-  m.src="./chain_afunix.js?v=fw1404-captain-20261219b";document.body.appendChild(m);
+  m.src="./chain_afunix.js?v=fw1404-captain-auto-20261219c";document.body.appendChild(m);
 })();
 </script>
 <script>
