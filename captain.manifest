@@ -8,5 +8,23 @@ style.css
 captain-banner.jpg
 waves.svg
 
+# Offline preload: Captain Store PS4 FW 14.04 host
+g2all/index.html
+g2all/1404hen/index.html
+g2all/1404hen/h.html
+g2all/1404hen/host.js
+g2all/1404hen/chain_afunix.js
+g2all/1404hen/core.js
+g2all/1404hen/mem.js
+g2all/1404hen/int64.js
+g2all/1404hen/ps4_offsets.js
+g2all/1404hen/rpc_worker.js
+g2all/1404hen/payload.bin
+g2all/1404hen/patches/1404patch.bin
+g2all/1404hen/patches/hen_1404_v2.bin
+g2all/1404hen/stages/01_fire_bh.js
+g2all/1404hen/stages/02_hen_def.js
+g2all/1404hen/fw14_patch_kexec_1404.js
+g2all/1404hen/sw.js
 NETWORK:
 *
