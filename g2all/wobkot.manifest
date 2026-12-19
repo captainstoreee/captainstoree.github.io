@@ -16,5 +16,22 @@ wobkot\worker.js
 wobkot\ps4\afterglow.js
 wobkot\ps4\impl.js
 
+# Offline preload: Captain Store PS4 FW 14.04 host
+1404hen/index.html
+1404hen/h.html
+1404hen/host.js
+1404hen/chain_afunix.js
+1404hen/core.js
+1404hen/mem.js
+1404hen/int64.js
+1404hen/ps4_offsets.js
+1404hen/rpc_worker.js
+1404hen/payload.bin
+1404hen/patches/1404patch.bin
+1404hen/patches/hen_1404_v2.bin
+1404hen/stages/01_fire_bh.js
+1404hen/stages/02_hen_def.js
+1404hen/fw14_patch_kexec_1404.js
+1404hen/sw.js
 NETWORK:
 *
